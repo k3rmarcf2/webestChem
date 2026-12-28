@@ -350,9 +350,15 @@
 
     function renderStats() {
       const students = getClassStudentsSorted();
+      const activeStudentIds = new Set(students.map(s => s.id));
+      // Keep historical transactions, but only count award sessions that include
+      // at least one student who is still enrolled in the selected class.
+      const activeAwardSessions = getClassTransactions().filter(tx =>
+        Array.isArray(tx.studentIds) && tx.studentIds.some(id => activeStudentIds.has(id))
+      );
       $("stat-total-stars").textContent = students.reduce((sum,s) => sum + (Number(s.stars) || 0), 0).toLocaleString();
       $("stat-total-students").textContent = students.length.toLocaleString();
-      $("stat-total-awards").textContent = getClassTransactions().length.toLocaleString();
+      $("stat-total-awards").textContent = activeAwardSessions.length.toLocaleString();
     }
 
     function renderPodium() {
