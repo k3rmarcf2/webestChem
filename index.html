@@ -4,1123 +4,608 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Star Tracker & Leaderboard</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            gold: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              200: '#fde68a',
-              300: '#fcd34d',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
-            }
-          }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','system-ui','sans-serif'] }, colors: { gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' } } } } };
   </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .podium-1 {
-      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-      border-color: #f59e0b;
-    }
-    .podium-2 {
-      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
-      border-color: #94a3b8;
-    }
-    .podium-3 {
-      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
-      border-color: #d97706;
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .animate-float {
-      animation: floatSlow 3s ease-in-out infinite;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+    .podium-1{background:linear-gradient(180deg,#fef3c7 0%,#fde68a 100%);border-color:#f59e0b}
+    .podium-2{background:linear-gradient(180deg,#f1f5f9 0%,#e2e8f0 100%);border-color:#94a3b8}
+    .podium-3{background:linear-gradient(180deg,#ffedd5 0%,#fed7aa 100%);border-color:#d97706}
+    .custom-scrollbar::-webkit-scrollbar{width:6px;height:6px}
+    .custom-scrollbar::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px}
+    @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .animate-float{animation:floatSlow 3s ease-in-out infinite}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .animate-fade-in{animation:fadeIn .25s ease-out forwards}
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-
-  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- Header -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-200 shrink-0">
-          <i class="fa-solid fa-star text-lg"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">Star Tracker</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Form 4 &amp; Form 5 Leaderboard</p>
-        </div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-200 shrink-0"><i class="fa-solid fa-star text-lg"></i></div>
+        <div class="min-w-0"><h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Star Tracker</h1><p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Form 4 &amp; Form 5 Leaderboard</p></div>
       </div>
-
-      <!-- Access Mode Badge & Auth Controls -->
-      <div id="auth-area" class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-          <i class="fa-solid fa-eye text-[10px]"></i>
-          <span class="hidden sm:inline">View Only Mode</span>
-          <span class="sm:hidden">View Only</span>
-        </span>
-        <button id="admin-login-btn" onclick="window.app.handleAdminLogin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-95 transition shadow-sm">
-          <i class="fa-solid fa-shield-halved text-amber-400"></i>
-          <span>Admin Login</span>
-        </button>
-        <button id="claim-admin-btn" onclick="window.app.claimAdminRole()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-white hover:bg-amber-600 active:scale-95 transition shadow-sm">
-          <i class="fa-solid fa-crown"></i>
-          <span>Claim Admin</span>
-        </button>
-        <button id="admin-logout-btn" onclick="window.app.handleLogout()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 active:scale-95 transition">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span class="hidden sm:inline">Logout</span>
-        </button>
+      <div id="auth-area" class="flex items-center gap-2 shrink-0">
+        <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Signed Out</span>
+        <button id="google-login-btn" onclick="window.app.handleGoogleLogin()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition"><i class="fa-brands fa-google"></i><span>Sign in with Google</span></button>
+        <button id="logout-btn" onclick="window.app.handleLogout()" class="hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <section id="auth-gate" class="flex-1 flex items-center justify-center px-4 py-16">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-3xl p-8 max-w-md w-full text-center">
+      <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mx-auto mb-5"><i class="fa-solid fa-star"></i></div>
+      <h2 id="gate-title" class="text-xl font-extrabold text-slate-900">Sign in to Star Tracker</h2>
+      <p id="gate-message" class="text-sm text-slate-500 mt-2">Use your registered Google account to access the leaderboard.</p>
+      <button id="gate-login-btn" onclick="window.app.handleGoogleLogin()" class="mt-6 w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition"><i class="fa-brands fa-google"></i> Sign in with Google</button>
+      <button id="retry-btn" onclick="window.location.reload()" class="hidden mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-800">Try again</button>
+    </div>
+  </section>
 
-    <!-- Class Switcher & Admin Quick Actions -->
+  <main id="app-main" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <!-- Form 4 / Form 5 Tabs -->
       <div class="inline-flex p-1.5 bg-slate-200/70 rounded-2xl w-full sm:w-auto">
-        <button id="tab-form-4" onclick="window.app.switchClass('Form 4')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm">
-          <i class="fa-solid fa-graduation-cap text-amber-500"></i>
-          Form 4
-        </button>
-        <button id="tab-form-5" onclick="window.app.switchClass('Form 5')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
-          <i class="fa-solid fa-graduation-cap text-slate-400"></i>
-          Form 5
-        </button>
+        <button id="tab-form-4" onclick="window.app.switchClass('Form 4')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-sm"><i class="fa-solid fa-graduation-cap text-amber-500 mr-2"></i>Form 4</button>
+        <button id="tab-form-5" onclick="window.app.switchClass('Form 5')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600"><i class="fa-solid fa-graduation-cap text-slate-400 mr-2"></i>Form 5</button>
       </div>
-
-      <!-- Admin Controls (Hidden for Public View) -->
-      <div id="admin-toolbar" class="hidden flex flex-wrap items-center gap-2.5">
-        <button onclick="window.app.openAddStudentModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 active:scale-95 transition shadow-sm">
-          <i class="fa-solid fa-user-plus text-indigo-600"></i>
-          Add Student
-        </button>
-        <button onclick="window.app.openAwardStarsModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:from-amber-600 hover:to-amber-700 active:scale-95 transition shadow-md shadow-amber-200/70">
-          <i class="fa-solid fa-star"></i>
-          Award Stars
-        </button>
+      <div id="admin-toolbar" class="hidden flex flex-wrap gap-2.5">
+        <button onclick="window.app.openAddStudentModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-800 border border-slate-300"><i class="fa-solid fa-user-plus text-indigo-600 mr-2"></i>Add Student</button>
+        <button onclick="window.app.openAwardStarsModal()" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-white"><i class="fa-solid fa-star mr-2"></i>Award Stars</button>
       </div>
     </div>
 
-    <!-- Stats Row -->
     <div class="grid grid-cols-3 gap-3 sm:gap-5">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-3 sm:gap-4">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-lg sm:text-xl shrink-0">
-          <i class="fa-solid fa-star"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Total Stars</p>
-          <p id="stat-total-stars" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
-        </div>
-      </div>
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-3 sm:gap-4">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
-          <i class="fa-solid fa-users"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Students</p>
-          <p id="stat-total-students" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
-        </div>
-      </div>
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-3 sm:gap-4">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">Awards Given</p>
-          <p id="stat-total-awards" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
-        </div>
-      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><p class="text-[11px] font-semibold text-slate-500 uppercase">Total Stars</p><p id="stat-total-stars" class="text-xl sm:text-2xl font-extrabold">0</p></div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><p class="text-[11px] font-semibold text-slate-500 uppercase">Students</p><p id="stat-total-students" class="text-xl sm:text-2xl font-extrabold">0</p></div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><p class="text-[11px] font-semibold text-slate-500 uppercase">Awards Given</p><p id="stat-total-awards" class="text-xl sm:text-2xl font-extrabold">0</p></div>
     </div>
 
-    <!-- Top 3 Podium Section -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-      <div class="px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-slate-100">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-trophy text-amber-500"></i>
-            <span id="podium-title">Form 4 Top 3 Podium</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Click any student on the podium to view their star history.</p>
-        </div>
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 sm:px-8 pt-6 pb-4 border-b border-slate-100">
+        <h2 class="text-lg sm:text-xl font-extrabold"><i class="fa-solid fa-trophy text-amber-500 mr-2"></i><span id="podium-title">Form 4 Top 3 Podium</span></h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Select an eligible student to view their star history.</p>
       </div>
-
-      <div id="podium-container" class="px-4 sm:px-8 pt-10 pb-8">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div id="podium-container" class="px-4 sm:px-8 pt-10 pb-8"></div>
     </section>
 
-    <!-- Sub-view Switcher: Leaderboard vs History Log -->
-    <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-4 sm:px-6 pt-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-1 sm:gap-2">
-          <button id="subtab-leaderboard" onclick="window.app.switchSubTab('leaderboard')" class="px-4 py-3 text-sm font-bold border-b-2 border-amber-500 text-slate-900 transition flex items-center gap-2">
-            <i class="fa-solid fa-ranking-star text-amber-500"></i>
-            Leaderboard
-          </button>
-          <button id="subtab-history" onclick="window.app.switchSubTab('history')" class="px-4 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2">
-            <i class="fa-solid fa-list-check"></i>
-            History Log
-          </button>
+        <div class="flex items-center gap-2">
+          <button id="subtab-leaderboard" onclick="window.app.switchSubTab('leaderboard')" class="px-4 py-3 text-sm font-bold border-b-2 border-amber-500"> <i class="fa-solid fa-ranking-star text-amber-500 mr-1"></i>Leaderboard</button>
+          <button id="subtab-history" onclick="window.app.switchSubTab('history')" class="hidden px-4 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500"><i class="fa-solid fa-list-check mr-1"></i>History Log</button>
         </div>
-
-        <!-- Search Bar (Leaderboard only) -->
-        <div id="search-wrapper" class="relative pb-3 sm:pb-2 w-full sm:w-64">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:mt-[-4px]"></i>
-          <input id="student-search" type="text" oninput="window.app.renderLeaderboard()" placeholder="Search student name..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition" />
-        </div>
+        <div id="search-wrapper" class="relative pb-3 sm:pb-2 w-full sm:w-64"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input id="student-search" type="text" oninput="window.app.renderLeaderboard()" placeholder="Search student name..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400/50" /></div>
       </div>
-
-      <!-- Leaderboard View -->
-      <div id="view-leaderboard" class="p-4 sm:p-6">
-        <div id="leaderboard-list" class="space-y-2.5">
-          <!-- Rendered dynamically by JS -->
-        </div>
-      </div>
-
-      <!-- History Log View -->
-      <div id="view-history" class="hidden p-4 sm:p-6">
-        <div id="history-list" class="space-y-3">
-          <!-- Rendered dynamically by JS -->
-        </div>
-      </div>
+      <div id="view-leaderboard" class="p-4 sm:p-6"><div id="leaderboard-list" class="space-y-2.5"></div></div>
+      <div id="view-history" class="hidden p-4 sm:p-6"><div id="history-list" class="space-y-3"></div></div>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white/50">
-    <p>Student Star Tracker &amp; Leaderboard &bull; Form 4 &amp; Form 5</p>
-  </footer>
+  <footer id="app-footer" class="hidden py-6 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white/50">Student Star Tracker &amp; Leaderboard • Form 4 &amp; Form 5</footer>
 
-  <!-- ================= MODALS ================= -->
-
-  <!-- 1. Add / Rename Student Modal -->
-  <div id="modal-student" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="modal-student-title" class="text-lg font-extrabold text-slate-900">Add New Student</h3>
-        <button onclick="window.app.closeModal('modal-student')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
+  <!-- Student form -->
+  <div id="modal-student" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6">
+      <div class="flex justify-between items-center mb-4"><h3 id="modal-student-title" class="text-lg font-extrabold">Add New Student</h3><button onclick="window.app.closeModal('modal-student')" class="w-8 h-8 rounded-full bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div>
       <form id="form-student" onsubmit="window.app.submitStudentForm(event)" class="space-y-4">
-        <input type="hidden" id="edit-student-id" value="" />
-        <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Student Name</label>
-          <input id="input-student-name" type="text" required placeholder="e.g., Aiman Hakim" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-sm" />
-        </div>
-        <div id="student-class-field">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Class</label>
-          <select id="input-student-class" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-sm bg-white">
-            <option value="Form 4">Form 4</option>
-            <option value="Form 5">Form 5</option>
-          </select>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="window.app.closeModal('modal-student')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
-          <button type="submit" id="btn-save-student" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">Save Student</button>
-        </div>
+        <input type="hidden" id="edit-student-id" />
+        <div><label class="block text-xs font-bold uppercase mb-1.5">Student Name</label><input id="input-student-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="e.g. Aiman Hakim" /></div>
+        <div><label class="block text-xs font-bold uppercase mb-1.5">Google Email</label><input id="input-student-email" type="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="student@gmail.com" /><p class="text-xs text-slate-500 mt-1">Must match the Google account the student uses to sign in.</p></div>
+        <div id="student-class-field"><label class="block text-xs font-bold uppercase mb-1.5">Class</label><select id="input-student-class" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"><option>Form 4</option><option>Form 5</option></select></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="window.app.closeModal('modal-student')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600">Cancel</button><button id="btn-save-student" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white">Save Student</button></div>
       </form>
     </div>
   </div>
 
-  <!-- 2. Award Stars Modal (Multi-Select) -->
-  <div id="modal-award" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 max-h-[90vh] flex flex-col animate-fade-in">
-      <div class="flex items-center justify-between mb-4 shrink-0">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-star text-amber-500"></i>
-            Award Stars
-          </h3>
-          <p id="award-modal-class-label" class="text-xs text-slate-500 font-medium">Class: Form 4</p>
-        </div>
-        <button onclick="window.app.closeModal('modal-award')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
+  <!-- Award modal -->
+  <div id="modal-award" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center mb-4"><div><h3 class="text-lg font-extrabold"><i class="fa-solid fa-star text-amber-500 mr-2"></i>Award Stars</h3><p id="award-modal-class-label" class="text-xs text-slate-500">Class: Form 4</p></div><button onclick="window.app.closeModal('modal-award')" class="w-8 h-8 rounded-full bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div>
       <form id="form-award" onsubmit="window.app.submitAwardForm(event)" class="flex flex-col flex-1 min-h-0 space-y-4">
-        <!-- Multi-select Students -->
-        <div class="flex flex-col flex-1 min-h-0">
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Select Student(s)</label>
-            <button type="button" onclick="window.app.toggleSelectAllStudents()" id="btn-select-all" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition">Select All</button>
-          </div>
-          <div id="award-students-checklist" class="flex-1 min-h-[120px] max-h-48 overflow-y-auto custom-scrollbar border border-slate-200 rounded-xl p-2 space-y-1 bg-slate-50">
-            <!-- Checkboxes rendered dynamically -->
-          </div>
-          <p id="selected-count-label" class="text-xs text-slate-500 mt-1 font-medium">0 students selected</p>
-        </div>
-
-        <!-- Number of Stars -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
-          <div class="sm:col-span-1">
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Stars to Add</label>
-            <input id="input-stars-amount" type="number" min="1" step="1" required value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-sm font-bold text-amber-600" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Purpose / Reason</label>
-            <input id="input-stars-purpose" type="text" required placeholder="e.g., Active participation, Homework" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-sm" />
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2 shrink-0">
-          <button type="button" onclick="window.app.closeModal('modal-award')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
-          <button type="submit" id="btn-submit-award" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-white hover:from-amber-600 hover:to-amber-700 transition shadow-md shadow-amber-200">
-            <i class="fa-solid fa-plus mr-1"></i> Award Stars
-          </button>
-        </div>
+        <div class="flex flex-col flex-1 min-h-0"><div class="flex justify-between mb-1.5"><label class="text-xs font-bold uppercase">Select Student(s)</label><button type="button" onclick="window.app.toggleSelectAllStudents()" id="btn-select-all" class="text-xs font-bold text-indigo-600">Select All</button></div><div id="award-students-checklist" class="flex-1 min-h-[120px] max-h-48 overflow-y-auto border rounded-xl p-2 space-y-1 bg-slate-50"></div><p id="selected-count-label" class="text-xs text-slate-500 mt-1">0 students selected</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-xs font-bold uppercase mb-1.5">Stars to Add</label><input id="input-stars-amount" type="number" min="1" step="1" required value="1" class="w-full px-4 py-2.5 rounded-xl border text-sm font-bold text-amber-600" /></div><div class="sm:col-span-2"><label class="block text-xs font-bold uppercase mb-1.5">Purpose / Reason</label><input id="input-stars-purpose" required class="w-full px-4 py-2.5 rounded-xl border text-sm" placeholder="Active participation, homework..." /></div></div>
+        <div class="flex justify-end gap-2"><button type="button" onclick="window.app.closeModal('modal-award')" class="px-4 py-2 rounded-xl text-sm font-semibold">Cancel</button><button id="btn-submit-award" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white">Award Stars</button></div>
       </form>
     </div>
   </div>
 
-  <!-- 3. Student Personal History Modal -->
-  <div id="modal-profile" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
-      <!-- Header -->
-      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 relative shrink-0">
-        <button onclick="window.app.closeModal('modal-profile')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="flex items-center gap-4">
-          <div id="profile-rank-badge" class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-xl shadow-lg">
-            #1
-          </div>
-          <div class="min-w-0">
-            <span id="profile-class" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Form 4</span>
-            <h3 id="profile-name" class="text-xl sm:text-2xl font-extrabold truncate">Student Name</h3>
-            <p class="text-sm text-slate-300 flex items-center gap-1.5 mt-0.5">
-              <i class="fa-solid fa-star text-amber-400"></i>
-              <span id="profile-stars" class="font-bold text-white">0</span> total stars
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Timeline -->
-      <div class="p-6 flex-1 overflow-y-auto custom-scrollbar">
-        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Star History Timeline</h4>
-        <div id="profile-history-list" class="space-y-3">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
+  <!-- Student profile -->
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 relative"><button onclick="window.app.closeModal('modal-profile')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10"><i class="fa-solid fa-xmark"></i></button><div class="flex items-center gap-4"><div id="profile-rank-badge" class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-xl">#1</div><div class="min-w-0"><span id="profile-class" class="text-[11px] font-bold uppercase text-amber-300">Form 4</span><h3 id="profile-name" class="text-xl font-extrabold truncate">Student Name</h3><p class="text-sm text-slate-300"><i class="fa-solid fa-star text-amber-400"></i> <span id="profile-stars" class="font-bold text-white">0</span> total stars</p></div></div></div>
+      <div class="p-6 flex-1 overflow-y-auto"><h4 class="text-xs font-bold text-slate-500 uppercase mb-4">Star History Timeline</h4><div id="profile-history-list" class="space-y-3"></div></div>
     </div>
   </div>
 
-  <!-- 4. Delete Confirmation Modal -->
-  <div id="modal-delete" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
-      <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-xl mb-4">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-      </div>
-      <h3 class="text-lg font-extrabold text-slate-900">Delete Student?</h3>
-      <p id="delete-modal-text" class="text-sm text-slate-500 mt-1">Are you sure you want to remove this student from the leaderboard?</p>
-      <div class="flex justify-end gap-2 mt-6">
-        <button onclick="window.app.closeModal('modal-delete')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-        <button id="btn-confirm-delete" onclick="window.app.confirmDeleteStudent()" class="px-4 py-2 rounded-xl text-sm font-bold bg-red-600 text-white hover:bg-red-700 transition">Delete</button>
-      </div>
-    </div>
+  <div id="modal-delete" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6"><div class="w-12 h-12 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 class="text-lg font-extrabold">Delete Student?</h3><p id="delete-modal-text" class="text-sm text-slate-500 mt-1"></p><div class="flex justify-end gap-2 mt-6"><button onclick="window.app.closeModal('modal-delete')" class="px-4 py-2 rounded-xl text-sm">Cancel</button><button onclick="window.app.confirmDeleteStudent()" class="px-4 py-2 rounded-xl text-sm font-bold bg-red-600 text-white">Delete</button></div></div>
   </div>
 
-  <!-- Firebase App Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      signInWithPopup,
-      GoogleAuthProvider,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      collection,
-      increment
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Environment-provided Firebase configuration
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-    let app, auth, db;
-    if (firebaseConfig) {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-    }
-
-    // Application State
-    const state = {
-      currentClass: 'Form 4',
-      currentSubTab: 'leaderboard',
-      students: [],       // All students across both classes
-      transactions: [],   // All star transactions
-      user: null,
-      isAnonymous: true,
-      adminUid: null,     // Stored in Firestore config
-      adminEmail: null,
-      pendingDeleteId: null,
-      firestoreReady: false
+    const firebaseConfig = {
+      apiKey: "AIzaSyAVaj-yFdOjCNDUK65kgxvWhJ3lesIRxcM",
+      authDomain: "webestchem.firebaseapp.com",
+      projectId: "webestchem",
+      storageBucket: "webestchem.firebasestorage.app",
+      messagingSenderId: "321805655156",
+      appId: "1:321805655156:web:7b0a0b3ae21b80e7678521",
+      measurementId: "G-XSDTLL3PX5"
     };
 
-    // Helper: Escape HTML to prevent XSS
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str ?? '';
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const db = getFirestore(firebaseApp);
+    const APP_ID = "webestchem";
+
+    const state = {
+      currentClass: "Form 4",
+      currentSubTab: "leaderboard",
+      students: [],
+      transactions: [],
+      user: null,
+      adminUid: null,
+      adminEmail: null,
+      access: "signedOut",
+      ownStudent: null,
+      pendingDeleteId: null,
+      unsubscribers: [],
+      configLoaded: false,
+      studentsLoaded: false,
+      transactionsLoaded: false
+    };
+
+    const paths = {
+      admin: ["artifacts", APP_ID, "public", "data", "config", "admin"],
+      students: ["artifacts", APP_ID, "public", "data", "students"],
+      transactions: ["artifacts", APP_ID, "public", "data", "transactions"]
+    };
+
+    const $ = id => document.getElementById(id);
+    const isAdmin = () => state.access === "admin";
+    const isStudent = () => state.access === "student";
+    const canUseApp = () => isAdmin() || isStudent();
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value == null ? "" : String(value);
       return div.innerHTML;
     }
 
-    // Helper: Format timestamp
     function formatDate(ts) {
-      if (!ts) return 'Just now';
-      const date = typeof ts === 'number' ? new Date(ts) : new Date(ts);
-      return date.toLocaleString(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+      if (!ts) return "Just now";
+      return new Date(ts).toLocaleString(undefined, {
+        day: "numeric", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
-    // Toast notification helper
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-red-600 text-white',
-        info: 'bg-slate-800 text-white'
-      };
-      const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-exclamation',
-        info: 'fa-circle-info'
-      };
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold animate-fade-in ${colors[type] || colors.info}`;
+    function showToast(message, type = "success") {
+      const container = $("toast-container");
+      const toast = document.createElement("div");
+      const colors = { success: "bg-emerald-600", error: "bg-red-600", info: "bg-slate-800" };
+      const icons = { success: "fa-circle-check", error: "fa-circle-exclamation", info: "fa-circle-info" };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white ${colors[type] || colors.info}`;
       toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      setTimeout(() => { toast.style.opacity = "0"; toast.style.transition = "opacity .3s"; setTimeout(() => toast.remove(), 300); }, 3200);
     }
 
-    // Check if current user has Admin edit rights
-    function isAdmin() {
-      return Boolean(state.user && !state.user.isAnonymous && state.adminUid && state.user.uid === state.adminUid);
+    function showGate(title, message, showLogin = false, retry = false) {
+      $("auth-gate").classList.remove("hidden");
+      $("app-main").classList.add("hidden");
+      $("app-footer").classList.add("hidden");
+      $("gate-title").textContent = title;
+      $("gate-message").textContent = message;
+      $("gate-login-btn").classList.toggle("hidden", !showLogin);
+      $("retry-btn").classList.toggle("hidden", !retry);
     }
 
-    // Update Header Badges & Admin Controls
+    function showApp() {
+      $("auth-gate").classList.add("hidden");
+      $("app-main").classList.remove("hidden");
+      $("app-footer").classList.remove("hidden");
+    }
+
     function updateAuthUI() {
-      const badge = document.getElementById('mode-badge');
-      const loginBtn = document.getElementById('admin-login-btn');
-      const claimBtn = document.getElementById('claim-admin-btn');
-      const logoutBtn = document.getElementById('admin-logout-btn');
-      const toolbar = document.getElementById('admin-toolbar');
+      const badge = $("mode-badge");
+      const login = $("google-login-btn");
+      const logout = $("logout-btn");
+      const toolbar = $("admin-toolbar");
 
-      if (!state.user || state.user.isAnonymous) {
-        // Public Read-Only View
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
-        badge.innerHTML = '<i class="fa-solid fa-eye text-[10px]"></i><span class="hidden sm:inline">View Only Mode</span><span class="sm:hidden">View Only</span>';
-        loginBtn.classList.remove('hidden');
-        claimBtn.classList.add('hidden');
-        logoutBtn.classList.add('hidden');
-        toolbar.classList.add('hidden');
-      } else if (isAdmin()) {
-        // Authenticated Admin
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        badge.innerHTML = '<i class="fa-solid fa-pen-to-square text-[10px]"></i><span class="hidden sm:inline">Admin Mode (Edit Enabled)</span><span class="sm:hidden">Admin Mode</span>';
-        loginBtn.classList.add('hidden');
-        claimBtn.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        toolbar.classList.remove('hidden');
-      } else if (!state.adminUid) {
-        // Signed in with Google, but no admin claimed yet
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-        badge.innerHTML = '<i class="fa-solid fa-crown text-[10px]"></i><span>No Admin Set</span>';
-        loginBtn.classList.add('hidden');
-        claimBtn.classList.remove('hidden');
-        logoutBtn.classList.remove('hidden');
-        toolbar.classList.add('hidden');
+      login.classList.toggle("hidden", Boolean(state.user));
+      logout.classList.toggle("hidden", !state.user);
+      toolbar.classList.toggle("hidden", !isAdmin());
+
+      if (isAdmin()) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badge.textContent = "Admin Mode";
+      } else if (isStudent()) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200";
+        badge.textContent = "Student Mode";
+      } else if (state.user) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200";
+        badge.textContent = "Not Linked";
       } else {
-        // Signed in, but someone else is the admin
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
-        badge.innerHTML = '<i class="fa-solid fa-lock text-[10px]"></i><span>View Only Mode</span>';
-        loginBtn.classList.add('hidden');
-        claimBtn.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        toolbar.classList.add('hidden');
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+        badge.textContent = "Signed Out";
       }
 
-      renderAll();
+      $("subtab-history").classList.toggle("hidden", !isAdmin());
+      if (!isAdmin() && state.currentSubTab === "history") window.app.switchSubTab("leaderboard");
     }
 
-    // Get sorted students for the active class (stars desc, name asc)
+    function stopListeners() {
+      state.unsubscribers.forEach(unsub => { try { unsub(); } catch (_) {} });
+      state.unsubscribers = [];
+      state.students = [];
+      state.transactions = [];
+      state.adminUid = null;
+      state.adminEmail = null;
+      state.ownStudent = null;
+      state.configLoaded = false;
+      state.studentsLoaded = false;
+      state.transactionsLoaded = false;
+    }
+
+    function evaluateAccess() {
+      if (!state.user) {
+        state.access = "signedOut";
+        updateAuthUI();
+        showGate("Sign in to Star Tracker", "Use your registered Google account to access the leaderboard.", true);
+        return;
+      }
+      if (!(state.configLoaded && state.studentsLoaded && state.transactionsLoaded)) {
+        state.access = "checking";
+        updateAuthUI();
+        showGate("Checking your account…", "Please wait while we verify your Google account.", false);
+        return;
+      }
+
+      if (state.adminUid && state.user.uid === state.adminUid) {
+        state.access = "admin";
+        state.ownStudent = null;
+        updateAuthUI();
+        showApp();
+        renderAll();
+        return;
+      }
+
+      const email = (state.user.email || "").trim().toLowerCase();
+      const match = state.students.find(s => (s.email || s.googleEmail || "").trim().toLowerCase() === email);
+      if (match) {
+        state.access = "student";
+        state.ownStudent = match;
+        updateAuthUI();
+        showApp();
+        renderAll();
+      } else {
+        state.access = "unlinked";
+        state.ownStudent = null;
+        updateAuthUI();
+        showGate("Account Not Linked", `You signed in as ${email || "an account without a Google email"}. Ask your teacher to add this exact Google email to your student record.`, false);
+      }
+    }
+
+    function startFirestoreListeners() {
+      stopListeners();
+      if (!state.user) return;
+
+      const adminRef = doc(db, ...paths.admin);
+      const studentsRef = collection(db, ...paths.students);
+      const transactionsRef = collection(db, ...paths.transactions);
+
+      state.unsubscribers.push(onSnapshot(adminRef, snap => {
+        const data = snap.exists() ? snap.data() : {};
+        state.adminUid = data.uid || null;
+        state.adminEmail = data.email || null;
+        state.configLoaded = true;
+        evaluateAccess();
+      }, err => {
+        console.error("Admin config read failed:", err);
+        showGate("Unable to verify account", "Firestore could not read the admin configuration. Check your Firestore rules and connection.", false, true);
+      }));
+
+      state.unsubscribers.push(onSnapshot(studentsRef, snap => {
+        state.students = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.studentsLoaded = true;
+        evaluateAccess();
+      }, err => {
+        console.error("Students read failed:", err);
+        showGate("Unable to load students", "Firestore could not read student records. Check your Firestore rules and connection.", false, true);
+      }));
+
+      state.unsubscribers.push(onSnapshot(transactionsRef, snap => {
+        state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.transactionsLoaded = true;
+        evaluateAccess();
+      }, err => {
+        console.error("Transactions read failed:", err);
+        showGate("Unable to load star history", "Firestore could not read star transactions. Check your Firestore rules and connection.", false, true);
+      }));
+    }
+
     function getClassStudentsSorted() {
-      return state.students
-        .filter(s => s.className === state.currentClass)
-        .sort((a, b) => {
-          if ((b.stars || 0) !== (a.stars || 0)) return (b.stars || 0) - (a.stars || 0);
-          return (a.name || '').localeCompare(b.name || '');
-        });
+      return state.students.filter(s => s.className === state.currentClass).sort((a,b) =>
+        ((b.stars || 0) - (a.stars || 0)) || (a.name || "").localeCompare(b.name || "")
+      );
     }
 
-    // Get transactions for active class (newest first)
     function getClassTransactions() {
-      return state.transactions
-        .filter(t => t.className === state.currentClass)
-        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      return state.transactions.filter(t => t.className === state.currentClass).sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
     }
 
-    // Render Stats
     function renderStats() {
-      const classStudents = getClassStudentsSorted();
-      const classTx = getClassTransactions();
-      const totalStars = classStudents.reduce((sum, s) => sum + (s.stars || 0), 0);
-
-      document.getElementById('stat-total-stars').textContent = totalStars.toLocaleString();
-      document.getElementById('stat-total-students').textContent = classStudents.length.toLocaleString();
-      document.getElementById('stat-total-awards').textContent = classTx.length.toLocaleString();
+      const students = getClassStudentsSorted();
+      $("stat-total-stars").textContent = students.reduce((sum,s) => sum + (Number(s.stars) || 0), 0).toLocaleString();
+      $("stat-total-students").textContent = students.length.toLocaleString();
+      $("stat-total-awards").textContent = getClassTransactions().length.toLocaleString();
     }
 
-    // Render Top 3 Podium
     function renderPodium() {
-      const container = document.getElementById('podium-container');
-      document.getElementById('podium-title').textContent = `${state.currentClass} Top 3 Podium`;
+      const container = $("podium-container");
+      $("podium-title").textContent = `${state.currentClass} Top 3 Podium`;
       const sorted = getClassStudentsSorted();
-
-      if (sorted.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
-              <i class="fa-solid fa-trophy"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-700">No students in ${state.currentClass} yet</h3>
-            <p class="text-sm text-slate-500 mt-1">${isAdmin() ? 'Click "Add Student" above to start building your leaderboard!' : 'Check back soon once the teacher adds students.'}</p>
-          </div>
-        `;
+      if (!sorted.length) {
+        container.innerHTML = `<div class="text-center py-10"><div class="text-3xl text-slate-300 mb-3"><i class="fa-solid fa-trophy"></i></div><h3 class="font-bold text-slate-700">No students in ${state.currentClass} yet</h3><p class="text-sm text-slate-500 mt-1">${isAdmin() ? 'Click Add Student to get started.' : 'Check back once the teacher adds students.'}</p></div>`;
         return;
       }
-
-      const first = sorted[0] || null;
-      const second = sorted[1] || null;
-      const third = sorted[2] || null;
-
-      const renderSlot = (student, rank, heightClass, styleClass, medalColor, crown = false) => {
-        if (!student) {
-          return `
-            <div class="flex flex-col items-center justify-end opacity-40">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 font-bold mb-2">—</div>
-              <div class="w-full ${heightClass} rounded-t-2xl border-t-4 border-x border-slate-200 bg-slate-100 flex flex-col items-center justify-center p-2">
-                <span class="text-lg font-extrabold text-slate-400">${rank}</span>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <button onclick="window.app.openStudentProfile('${student.id}')" class="group flex flex-col items-center justify-end w-full focus:outline-none">
-            <div class="relative mb-2 sm:mb-3 transition-transform duration-200 group-hover:-translate-y-1">
-              ${crown ? '<i class="fa-solid fa-crown text-amber-500 text-xl sm:text-2xl absolute -top-6 left-1/2 -translate-x-1/2 animate-float drop-shadow-sm"></i>' : ''}
-              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full ${medalColor} text-white font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-lg border-4 border-white">
-                ${escapeHtml(student.name.charAt(0).toUpperCase())}
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm font-extrabold text-slate-800 text-center truncate w-full px-1 mb-1 group-hover:text-amber-600 transition">${escapeHtml(student.name)}</p>
-            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold mb-2">
-              <i class="fa-solid fa-star text-amber-500 text-[10px]"></i>
-              ${(student.stars || 0).toLocaleString()}
-            </div>
-            <div class="w-full ${heightClass} ${styleClass} rounded-t-2xl border-t-4 border-x flex flex-col items-center justify-center shadow-inner transition-all group-hover:brightness-95">
-              <span class="text-2xl sm:text-3xl font-black text-slate-800/80">${rank}</span>
-              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-600">${rank === 1 ? '1st Place' : rank === 2 ? '2nd Place' : '3rd Place'}</span>
-            </div>
-          </button>
-        `;
+      const renderSlot = (student, rank, height, style, medal, crown = false) => {
+        if (!student) return `<div class="flex flex-col items-center justify-end opacity-40"><div class="w-12 h-12 rounded-full bg-slate-200 mb-2"></div><div class="w-full ${height} rounded-t-2xl border-t-4 border-x border-slate-200 bg-slate-100 flex items-center justify-center"><span class="text-2xl font-black text-slate-400">${rank}</span></div></div>`;
+        return `<button onclick="window.app.openStudentProfile('${student.id}')" class="group flex flex-col items-center justify-end w-full"><div class="relative mb-2"><div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full ${medal} text-white font-extrabold text-xl flex items-center justify-center border-4 border-white shadow-lg">${escapeHtml((student.name || "?").charAt(0).toUpperCase())}</div>${crown ? '<i class="fa-solid fa-crown text-amber-500 absolute -top-6 left-1/2 -translate-x-1/2"></i>' : ""}</div><p class="text-xs sm:text-sm font-extrabold text-center truncate w-full mb-1">${escapeHtml(student.name)}</p><span class="text-xs font-bold text-amber-700 mb-2"><i class="fa-solid fa-star text-amber-500"></i> ${(student.stars || 0).toLocaleString()}</span><div class="w-full ${height} ${style} rounded-t-2xl border-t-4 border-x flex flex-col items-center justify-center"><span class="text-2xl sm:text-3xl font-black text-slate-800/80">${rank}</span><span class="text-[10px] font-bold uppercase text-slate-600">${["","1st","2nd","3rd"][rank]} Place</span></div></button>`;
       };
-
-      // Display Order: 2nd (left), 1st (center elevated), 3rd (right)
-      container.innerHTML = `
-        <div class="grid grid-cols-3 gap-2 sm:gap-5 items-end max-w-2xl mx-auto">
-          ${renderSlot(second, 2, 'h-28 sm:h-36', 'podium-2', 'bg-slate-400')}
-          ${renderSlot(first, 1, 'h-36 sm:h-48', 'podium-1', 'bg-amber-500', true)}
-          ${renderSlot(third, 3, 'h-24 sm:h-32', 'podium-3', 'bg-amber-700')}
-        </div>
-      `;
+      container.innerHTML = `<div class="grid grid-cols-3 gap-2 sm:gap-5 items-end max-w-2xl mx-auto">${renderSlot(sorted[1],2,"h-28 sm:h-36","podium-2","bg-slate-400")}${renderSlot(sorted[0],1,"h-36 sm:h-48","podium-1","bg-amber-500",true)}${renderSlot(sorted[2],3,"h-24 sm:h-32","podium-3","bg-amber-700")}</div>`;
     }
 
-    // Render Leaderboard List
     function renderLeaderboard() {
-      const list = document.getElementById('leaderboard-list');
-      const searchQuery = (document.getElementById('student-search').value || '').trim().toLowerCase();
+      const list = $("leaderboard-list");
+      const query = ($("student-search").value || "").trim().toLowerCase();
       const sorted = getClassStudentsSorted();
-
-      if (sorted.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-8 text-sm text-slate-500">
-            No students to display yet.
-          </div>
-        `;
-        return;
-      }
-
-      const filtered = sorted
-        .map((s, idx) => ({ ...s, rank: idx + 1 }))
-        .filter(s => s.name.toLowerCase().includes(searchQuery));
-
-      if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-8 text-sm text-slate-500">
-            No students match "<strong>${escapeHtml(searchQuery)}</strong>".
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = filtered.map(student => {
-        const isTop3 = student.rank <= 3;
-        const isTop10 = student.rank <= 10;
-        const rankStyle =
-          student.rank === 1 ? 'bg-amber-400 text-slate-900' :
-          student.rank === 2 ? 'bg-slate-300 text-slate-800' :
-          student.rank === 3 ? 'bg-amber-700 text-white' :
-          isTop10 ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' :
-          'bg-slate-100 text-slate-500';
-
-        const adminActions = isAdmin() ? `
-          <div class="flex items-center gap-1 ml-2" onclick="event.stopPropagation()">
-            <button onclick="window.app.openRenameStudentModal('${student.id}')" title="Rename Student" class="w-8 h-8 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 flex items-center justify-center transition">
-              <i class="fa-solid fa-pen text-xs"></i>
-            </button>
-            <button onclick="window.app.openDeleteStudentModal('${student.id}')" title="Delete Student" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition">
-              <i class="fa-solid fa-trash text-xs"></i>
-            </button>
-          </div>
-        ` : '';
-
-        return `
-          <div onclick="window.app.openStudentProfile('${student.id}')" class="cursor-pointer group flex items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl border ${isTop3 ? 'border-amber-200/80 bg-amber-50/30' : 'border-slate-200/80 bg-white'} hover:border-amber-400 hover:shadow-md transition">
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${rankStyle}">
-                #${student.rank}
-              </div>
-              <div class="min-w-0">
-                <p class="font-bold text-slate-900 text-sm sm:text-base truncate group-hover:text-amber-700 transition">
-                  ${escapeHtml(student.name)}
-                  ${isTop10 && !isTop3 ? '<span class="ml-1.5 inline-block px-1.5 py-0.5 text-[10px] font-bold bg-indigo-100 text-indigo-700 rounded">TOP 10</span>' : ''}
-                </p>
-                <p class="text-[11px] text-slate-500">Click to view star history</p>
-              </div>
-            </div>
-            <div class="flex items-center shrink-0">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-extrabold text-sm">
-                <i class="fa-solid fa-star text-amber-500 text-xs"></i>
-                ${(student.stars || 0).toLocaleString()}
-              </div>
-              ${adminActions}
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (!sorted.length) { list.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">No students to display yet.</div>'; return; }
+      const filtered = sorted.map((s,i) => ({...s,rank:i+1})).filter(s => (s.name || "").toLowerCase().includes(query));
+      if (!filtered.length) { list.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">No students match "<strong>${escapeHtml(query)}</strong>".</div>`; return; }
+      list.innerHTML = filtered.map(s => {
+        const top3 = s.rank <= 3;
+        const rankStyle = s.rank===1 ? "bg-amber-400 text-slate-900" : s.rank===2 ? "bg-slate-300 text-slate-800" : s.rank===3 ? "bg-amber-700 text-white" : s.rank<=10 ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-slate-100 text-slate-500";
+        const adminActions = isAdmin() ? `<div class="flex gap-1 ml-2" onclick="event.stopPropagation()"><button onclick="window.app.openRenameStudentModal('${s.id}')" title="Edit student" class="w-8 h-8 rounded-lg text-slate-400 hover:text-indigo-600"><i class="fa-solid fa-pen text-xs"></i></button><button onclick="window.app.openDeleteStudentModal('${s.id}')" title="Delete student" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-600"><i class="fa-solid fa-trash text-xs"></i></button></div>` : "";
+        return `<div onclick="window.app.openStudentProfile('${s.id}')" class="cursor-pointer flex items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl border ${top3 ? "border-amber-200 bg-amber-50/30" : "border-slate-200 bg-white"} hover:border-amber-400 transition"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${rankStyle}">#${s.rank}</div><div class="min-w-0"><p class="font-bold text-sm sm:text-base truncate">${escapeHtml(s.name)} ${s.rank>3&&s.rank<=10?'<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-indigo-100 text-indigo-700 rounded">TOP 10</span>':""}</p><p class="text-[11px] text-slate-500">${isAdmin() || (state.ownStudent && state.ownStudent.id===s.id) ? "Click to view star history" : "Leaderboard position"}</p></div></div><div class="flex items-center shrink-0"><div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-extrabold text-sm"><i class="fa-solid fa-star text-amber-500 text-xs"></i>${(s.stars||0).toLocaleString()}</div>${adminActions}</div></div>`;
+      }).join("");
     }
 
-    // Render Class-wide History Log
     function renderHistory() {
-      const list = document.getElementById('history-list');
-      const txList = getClassTransactions();
-
-      if (txList.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-10 text-sm text-slate-500">
-            <i class="fa-solid fa-clock-rotate-left text-2xl text-slate-300 mb-2 block"></i>
-            No star awards recorded for ${state.currentClass} yet.
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = txList.map(tx => {
-        const names = Array.isArray(tx.studentNames) ? tx.studentNames.join(', ') : (tx.studentName || 'Unknown');
-        return `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
-                  <i class="fa-solid fa-star text-[10px]"></i> +${tx.starsAdded}
-                </span>
-                <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(tx.purpose)}</span>
-              </div>
-              <p class="text-xs text-slate-600">
-                <span class="font-semibold text-slate-700">Awarded to:</span> ${escapeHtml(names)}
-              </p>
-            </div>
-            <div class="text-[11px] text-slate-400 font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5">
-              <i class="fa-regular fa-clock"></i>
-              ${formatDate(tx.timestamp)}
-            </div>
-          </div>
-        `;
-      }).join('');
+      const list = $("history-list");
+      const txs = getClassTransactions();
+      if (!txs.length) { list.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">No star awards recorded for ${state.currentClass} yet.</div>`; return; }
+      list.innerHTML = txs.map(tx => {
+        const names = Array.isArray(tx.studentNames) ? tx.studentNames.join(", ") : (tx.studentName || "Unknown");
+        return `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">+${tx.starsAdded} <i class="fa-solid fa-star"></i></span><p class="text-sm font-bold mt-1">${escapeHtml(tx.purpose)}</p><p class="text-xs text-slate-600 mt-1"><strong>Awarded to:</strong> ${escapeHtml(names)}</p></div><div class="text-[11px] text-slate-400 whitespace-nowrap"><i class="fa-regular fa-clock"></i> ${formatDate(tx.timestamp)}</div></div>`;
+      }).join("");
     }
 
     function renderAll() {
-      renderStats();
-      renderPodium();
-      renderLeaderboard();
-      renderHistory();
+      if (!canUseApp()) return;
+      renderStats(); renderPodium(); renderLeaderboard(); renderHistory();
     }
 
-    // Attach Firestore Realtime Listeners (RULE 1, 2, 3 compliant)
-    function startFirestoreListeners() {
-      if (!db || !state.user || state.firestoreReady) return;
-      state.firestoreReady = true;
-
-      // 1. Admin config listener
-      const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'admin');
-      onSnapshot(configRef, (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          state.adminUid = data.uid || null;
-          state.adminEmail = data.email || null;
-        } else {
-          state.adminUid = null;
-        }
-        updateAuthUI();
-      }, (err) => {
-        console.error('Config listener error:', err);
-      });
-
-      // 2. Students listener
-      const studentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'students');
-      onSnapshot(studentsCol, (snap) => {
-        state.students = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAll();
-      }, (err) => {
-        console.error('Students listener error:', err);
-      });
-
-      // 3. Transactions listener
-      const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
-      onSnapshot(txCol, (snap) => {
-        state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAll();
-      }, (err) => {
-        console.error('Transactions listener error:', err);
-      });
-    }
-
-    // Initialize Authentication (RULE 3: Sign in first before any Firestore queries)
-    async function initAuth() {
-      if (!auth) {
-        showToast('Firebase config not detected.', 'error');
-        return;
-      }
-
-      onAuthStateChanged(auth, (user) => {
-        state.user = user;
-        updateAuthUI();
-        if (user) {
-          startFirestoreListeners();
-        }
-      });
-
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.error('Auth initialization error:', err);
-      }
-    }
-
-    // Public App API attached to window
     window.app = {
-      switchClass(className) {
-        state.currentClass = className;
-        const tab4 = document.getElementById('tab-form-4');
-        const tab5 = document.getElementById('tab-form-5');
-
-        if (className === 'Form 4') {
-          tab4.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm';
-          tab4.querySelector('i').className = 'fa-solid fa-graduation-cap text-amber-500';
-          tab5.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-          tab5.querySelector('i').className = 'fa-solid fa-graduation-cap text-slate-400';
-        } else {
-          tab5.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm';
-          tab5.querySelector('i').className = 'fa-solid fa-graduation-cap text-amber-500';
-          tab4.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
-          tab4.querySelector('i').className = 'fa-solid fa-graduation-cap text-slate-400';
-        }
-        renderAll();
-      },
-
-      switchSubTab(tab) {
-        state.currentSubTab = tab;
-        const btnLb = document.getElementById('subtab-leaderboard');
-        const btnHist = document.getElementById('subtab-history');
-        const viewLb = document.getElementById('view-leaderboard');
-        const viewHist = document.getElementById('view-history');
-        const searchWrap = document.getElementById('search-wrapper');
-
-        if (tab === 'leaderboard') {
-          btnLb.className = 'px-4 py-3 text-sm font-bold border-b-2 border-amber-500 text-slate-900 transition flex items-center gap-2';
-          btnHist.className = 'px-4 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2';
-          viewLb.classList.remove('hidden');
-          viewHist.classList.add('hidden');
-          searchWrap.classList.remove('hidden');
-        } else {
-          btnHist.className = 'px-4 py-3 text-sm font-bold border-b-2 border-amber-500 text-slate-900 transition flex items-center gap-2';
-          btnLb.className = 'px-4 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2';
-          viewHist.classList.remove('hidden');
-          viewLb.classList.add('hidden');
-          searchWrap.classList.add('hidden');
-        }
-      },
-
-      async handleAdminLogin() {
+      async handleGoogleLogin() {
         try {
           const provider = new GoogleAuthProvider();
-          const result = await signInWithPopup(auth, provider);
-          state.user = result.user;
-          showToast(`Signed in as ${result.user.displayName || result.user.email}`, 'success');
-          updateAuthUI();
+          provider.setCustomParameters({ prompt: "select_account" });
+          await signInWithPopup(auth, provider);
         } catch (err) {
-          console.error('Google Sign-In error:', err);
-          showToast('Sign-in was cancelled or blocked.', 'error');
-        }
-      },
-
-      async claimAdminRole() {
-        if (!state.user || state.user.isAnonymous) return;
-        try {
-          const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'admin');
-          const snap = await getDoc(configRef);
-          if (snap.exists() && snap.data().uid) {
-            showToast('An admin has already been set for this app.', 'error');
-            return;
-          }
-          await setDoc(configRef, {
-            uid: state.user.uid,
-            email: state.user.email || '',
-            claimedAt: Date.now()
-          });
-          showToast('Admin access claimed! You can now edit.', 'success');
-        } catch (err) {
-          console.error('Claim admin error:', err);
-          showToast('Failed to claim admin role.', 'error');
+          console.error("Google sign-in error:", err);
+          showToast(`${err.code || "Sign-in error"}: ${err.message}`, "error");
         }
       },
 
       async handleLogout() {
         try {
           await signOut(auth);
-          await signInAnonymously(auth);
-          showToast('Logged out. Switched to View Only mode.', 'info');
+          showToast("You have signed out.", "info");
         } catch (err) {
-          console.error('Logout error:', err);
+          console.error("Sign-out error:", err);
+          showToast("Unable to sign out.", "error");
         }
       },
 
-      openModal(id) {
-        document.getElementById(id).classList.remove('hidden');
+      switchClass(className) {
+        state.currentClass = className;
+        $("tab-form-4").className = `flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold ${className==="Form 4"?"bg-white text-slate-900 shadow-sm":"text-slate-600"}`;
+        $("tab-form-5").className = `flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold ${className==="Form 5"?"bg-white text-slate-900 shadow-sm":"text-slate-600"}`;
+        renderAll();
       },
 
-      closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
+      switchSubTab(tab) {
+        if (!isAdmin() && tab === "history") return;
+        state.currentSubTab = tab;
+        $("view-leaderboard").classList.toggle("hidden", tab !== "leaderboard");
+        $("view-history").classList.toggle("hidden", tab !== "history");
+        $("search-wrapper").classList.toggle("hidden", tab !== "leaderboard");
+        $("subtab-leaderboard").className = `px-4 py-3 text-sm font-bold border-b-2 ${tab==="leaderboard"?"border-amber-500 text-slate-900":"border-transparent text-slate-500"}`;
+        $("subtab-history").className = `px-4 py-3 text-sm font-bold border-b-2 ${tab==="history"?"border-amber-500 text-slate-900":"border-transparent text-slate-500"}`;
       },
+
+      openModal(id) { $(id).classList.remove("hidden"); },
+      closeModal(id) { $(id).classList.add("hidden"); },
 
       openAddStudentModal() {
         if (!isAdmin()) return;
-        document.getElementById('modal-student-title').textContent = 'Add New Student';
-        document.getElementById('edit-student-id').value = '';
-        document.getElementById('input-student-name').value = '';
-        document.getElementById('input-student-class').value = state.currentClass;
-        document.getElementById('student-class-field').classList.remove('hidden');
-        document.getElementById('btn-save-student').textContent = 'Save Student';
-        this.openModal('modal-student');
-        setTimeout(() => document.getElementById('input-student-name').focus(), 100);
+        $("modal-student-title").textContent = "Add New Student";
+        $("edit-student-id").value = "";
+        $("input-student-name").value = "";
+        $("input-student-email").value = "";
+        $("input-student-class").value = state.currentClass;
+        $("student-class-field").classList.remove("hidden");
+        $("btn-save-student").textContent = "Save Student";
+        this.openModal("modal-student");
       },
 
-      openRenameStudentModal(studentId) {
+      openRenameStudentModal(id) {
         if (!isAdmin()) return;
-        const student = state.students.find(s => s.id === studentId);
-        if (!student) return;
-        document.getElementById('modal-student-title').textContent = 'Rename Student';
-        document.getElementById('edit-student-id').value = student.id;
-        document.getElementById('input-student-name').value = student.name;
-        document.getElementById('student-class-field').classList.add('hidden');
-        document.getElementById('btn-save-student').textContent = 'Update Name';
-        this.openModal('modal-student');
-        setTimeout(() => document.getElementById('input-student-name').focus(), 100);
+        const s = state.students.find(x => x.id === id);
+        if (!s) return;
+        $("modal-student-title").textContent = "Edit Student";
+        $("edit-student-id").value = s.id;
+        $("input-student-name").value = s.name || "";
+        $("input-student-email").value = s.email || s.googleEmail || "";
+        $("student-class-field").classList.add("hidden");
+        $("btn-save-student").textContent = "Save Changes";
+        this.openModal("modal-student");
       },
 
       async submitStudentForm(e) {
         e.preventDefault();
         if (!isAdmin()) return;
-        const id = document.getElementById('edit-student-id').value;
-        const name = document.getElementById('input-student-name').value.trim();
-        const className = document.getElementById('input-student-class').value;
-        if (!name) return;
-
+        const id = $("edit-student-id").value;
+        const name = $("input-student-name").value.trim();
+        const email = $("input-student-email").value.trim().toLowerCase();
+        const className = $("input-student-class").value;
+        if (!name || !email) return;
+        if (state.students.some(s => (s.email || s.googleEmail || "").toLowerCase() === email && s.id !== id)) {
+          showToast("That Google email is already linked to another student.", "error");
+          return;
+        }
         try {
           if (id) {
-            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'students', id);
-            await updateDoc(ref, { name });
-            showToast(`Renamed student to "${name}"`, 'success');
+            await updateDoc(doc(db, ...paths.students, id), { name, email });
+            showToast("Student details updated.", "success");
           } else {
-            const col = collection(db, 'artifacts', appId, 'public', 'data', 'students');
-            await addDoc(col, {
-              name,
-              className,
-              stars: 0,
-              createdAt: Date.now()
-            });
-            showToast(`Added "${name}" to ${className}`, 'success');
+            await addDoc(collection(db, ...paths.students), { name, email, className, stars: 0, createdAt: Date.now() });
+            showToast(`Added ${name} to ${className}.`, "success");
           }
-          this.closeModal('modal-student');
+          this.closeModal("modal-student");
         } catch (err) {
-          console.error('Save student error:', err);
-          showToast('Error saving student.', 'error');
+          console.error("Save student error:", err);
+          showToast(`Could not save student: ${err.message}`, "error");
         }
       },
 
-      openDeleteStudentModal(studentId) {
+      openDeleteStudentModal(id) {
         if (!isAdmin()) return;
-        const student = state.students.find(s => s.id === studentId);
-        if (!student) return;
-        state.pendingDeleteId = studentId;
-        document.getElementById('delete-modal-text').textContent = `Are you sure you want to remove "${student.name}" from ${student.className}?`;
-        this.openModal('modal-delete');
+        const s = state.students.find(x => x.id === id);
+        if (!s) return;
+        state.pendingDeleteId = id;
+        $("delete-modal-text").textContent = `Are you sure you want to remove "${s.name}" from ${s.className}?`;
+        this.openModal("modal-delete");
       },
 
       async confirmDeleteStudent() {
         if (!isAdmin() || !state.pendingDeleteId) return;
         try {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'students', state.pendingDeleteId);
-          await deleteDoc(ref);
-          showToast('Student removed.', 'info');
+          await deleteDoc(doc(db, ...paths.students, state.pendingDeleteId));
           state.pendingDeleteId = null;
-          this.closeModal('modal-delete');
+          this.closeModal("modal-delete");
+          showToast("Student removed.", "info");
         } catch (err) {
-          console.error('Delete error:', err);
-          showToast('Failed to delete student.', 'error');
+          console.error("Delete error:", err);
+          showToast(`Could not delete student: ${err.message}`, "error");
         }
       },
 
       openAwardStarsModal() {
         if (!isAdmin()) return;
-        const classStudents = getClassStudentsSorted();
-        if (classStudents.length === 0) {
-          showToast(`Add students to ${state.currentClass} first before awarding stars.`, 'info');
-          return;
-        }
-        document.getElementById('award-modal-class-label').textContent = `Class: ${state.currentClass}`;
-        document.getElementById('input-stars-amount').value = 1;
-        document.getElementById('input-stars-purpose').value = '';
-
-        const checklist = document.getElementById('award-students-checklist');
-        checklist.innerHTML = classStudents.map(s => `
-          <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-amber-300 cursor-pointer transition">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" class="award-student-cb w-4 h-4 rounded text-amber-500 focus:ring-amber-400" value="${s.id}" onchange="window.app.updateSelectedCount()" />
-              <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(s.name)}</span>
-            </div>
-            <span class="text-xs font-bold text-amber-600 shrink-0"><i class="fa-solid fa-star text-[10px]"></i> ${s.stars || 0}</span>
-          </label>
-        `).join('');
-
+        const students = getClassStudentsSorted();
+        if (!students.length) { showToast(`Add students to ${state.currentClass} first.`, "info"); return; }
+        $("award-modal-class-label").textContent = `Class: ${state.currentClass}`;
+        $("input-stars-amount").value = 1;
+        $("input-stars-purpose").value = "";
+        $("award-students-checklist").innerHTML = students.map(s => `<label class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border hover:border-amber-300 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="award-student-cb w-4 h-4" value="${s.id}" onchange="window.app.updateSelectedCount()"><span class="text-sm font-semibold">${escapeHtml(s.name)}</span></span><span class="text-xs font-bold text-amber-600"><i class="fa-solid fa-star"></i> ${s.stars||0}</span></label>`).join("");
         this.updateSelectedCount();
-        this.openModal('modal-award');
+        this.openModal("modal-award");
       },
 
       updateSelectedCount() {
-        const checked = document.querySelectorAll('.award-student-cb:checked').length;
-        const total = document.querySelectorAll('.award-student-cb').length;
-        document.getElementById('selected-count-label').textContent = `${checked} of ${total} student${total === 1 ? '' : 's'} selected`;
-        document.getElementById('btn-select-all').textContent = (checked === total && total > 0) ? 'Deselect All' : 'Select All';
+        const boxes = [...document.querySelectorAll(".award-student-cb")];
+        const count = boxes.filter(b => b.checked).length;
+        $("selected-count-label").textContent = `${count} of ${boxes.length} students selected`;
+        $("btn-select-all").textContent = count === boxes.length && boxes.length ? "Deselect All" : "Select All";
       },
 
       toggleSelectAllStudents() {
-        const boxes = document.querySelectorAll('.award-student-cb');
-        const allChecked = Array.from(boxes).every(b => b.checked);
-        boxes.forEach(b => b.checked = !allChecked);
+        const boxes = [...document.querySelectorAll(".award-student-cb")];
+        const all = boxes.length && boxes.every(b => b.checked);
+        boxes.forEach(b => b.checked = !all);
         this.updateSelectedCount();
       },
 
       async submitAwardForm(e) {
         e.preventDefault();
         if (!isAdmin()) return;
-
-        const checkedIds = Array.from(document.querySelectorAll('.award-student-cb:checked')).map(cb => cb.value);
-        if (checkedIds.length === 0) {
-          showToast('Please select at least one student.', 'error');
+        const ids = [...document.querySelectorAll(".award-student-cb:checked")].map(b => b.value);
+        const starsAdded = Number.parseInt($("input-stars-amount").value, 10);
+        const purpose = $("input-stars-purpose").value.trim();
+        if (!ids.length || !Number.isInteger(starsAdded) || starsAdded < 1 || !purpose) {
+          showToast("Select at least one student and enter a valid star amount and reason.", "error");
           return;
         }
-
-        const starsAdded = parseInt(document.getElementById('input-stars-amount').value, 10);
-        const purpose = document.getElementById('input-stars-purpose').value.trim();
-
-        if (!starsAdded || starsAdded < 1 || !purpose) {
-          showToast('Please enter a valid star amount and purpose.', 'error');
-          return;
-        }
-
-        const btn = document.getElementById('btn-submit-award');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving...';
-
+        const btn = $("btn-submit-award");
+        btn.disabled = true; btn.textContent = "Saving...";
         try {
-          const selectedStudents = state.students.filter(s => checkedIds.includes(s.id));
-          const studentNames = selectedStudents.map(s => s.name);
-
-          // Increment stars for each selected student
-          for (const studentId of checkedIds) {
-            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'students', studentId);
-            await updateDoc(ref, {
-              stars: increment(starsAdded)
-            });
-          }
-
-          // Record transaction document
-          const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
-          await addDoc(txCol, {
-            className: state.currentClass,
-            studentIds: checkedIds,
-            studentNames,
-            starsAdded,
-            purpose,
-            timestamp: Date.now()
+          const selected = state.students.filter(s => ids.includes(s.id));
+          for (const id of ids) await updateDoc(doc(db, ...paths.students, id), { stars: increment(starsAdded) });
+          await addDoc(collection(db, ...paths.transactions), {
+            className: state.currentClass, studentIds: ids, studentNames: selected.map(s => s.name),
+            starsAdded, purpose, timestamp: Date.now()
           });
-
-          showToast(`Awarded +${starsAdded} star${starsAdded > 1 ? 's' : ''} to ${checkedIds.length} student${checkedIds.length > 1 ? 's' : ''}!`, 'success');
-          this.closeModal('modal-award');
+          this.closeModal("modal-award");
+          showToast(`Awarded ${starsAdded} star(s) to ${ids.length} student(s).`, "success");
         } catch (err) {
-          console.error('Award stars error:', err);
-          showToast('Error awarding stars.', 'error');
+          console.error("Award error:", err);
+          showToast(`Could not complete award: ${err.message}`, "error");
         } finally {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Award Stars';
+          btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Award Stars';
         }
       },
 
-      openStudentProfile(studentId) {
-        const student = state.students.find(s => s.id === studentId);
-        if (!student) return;
-
-        const classSorted = state.students
-          .filter(s => s.className === student.className)
-          .sort((a, b) => (b.stars || 0) - (a.stars || 0) || (a.name || '').localeCompare(b.name || ''));
-        const rank = classSorted.findIndex(s => s.id === student.id) + 1;
-
-        document.getElementById('profile-rank-badge').textContent = `#${rank}`;
-        document.getElementById('profile-class').textContent = student.className;
-        document.getElementById('profile-name').textContent = student.name;
-        document.getElementById('profile-stars').textContent = (student.stars || 0).toLocaleString();
-
-        const history = state.transactions
-          .filter(t => Array.isArray(t.studentIds) && t.studentIds.includes(student.id))
-          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-        const list = document.getElementById('profile-history-list');
-        if (history.length === 0) {
-          list.innerHTML = `
-            <div class="text-center py-8 text-sm text-slate-500">
-              <i class="fa-regular fa-star text-2xl text-slate-300 mb-2 block"></i>
-              No star records for ${escapeHtml(student.name)} yet.
-            </div>
-          `;
-        } else {
-          list.innerHTML = history.map(tx => `
-            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold shrink-0">
-                +${tx.starsAdded} <i class="fa-solid fa-star text-[10px]"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold text-slate-900">${escapeHtml(tx.purpose)}</p>
-                <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1">
-                  <i class="fa-regular fa-clock"></i> ${formatDate(tx.timestamp)}
-                </p>
-              </div>
-            </div>
-          `).join('');
+      openStudentProfile(id) {
+        if (!canUseApp()) return;
+        const s = state.students.find(x => x.id === id);
+        if (!s) return;
+        if (isStudent() && (!state.ownStudent || state.ownStudent.id !== s.id)) {
+          showToast("You can only view your own student profile.", "error");
+          return;
         }
-
-        this.openModal('modal-profile');
+        const sorted = state.students.filter(x => x.className === s.className).sort((a,b) =>
+          ((b.stars||0)-(a.stars||0)) || (a.name||"").localeCompare(b.name||"")
+        );
+        $("profile-rank-badge").textContent = `#${sorted.findIndex(x => x.id === s.id)+1}`;
+        $("profile-class").textContent = s.className;
+        $("profile-name").textContent = s.name;
+        $("profile-stars").textContent = (s.stars || 0).toLocaleString();
+        const history = state.transactions.filter(t => Array.isArray(t.studentIds) && t.studentIds.includes(s.id)).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+        $("profile-history-list").innerHTML = history.length ? history.map(tx => `<div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><div class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold shrink-0">+${tx.starsAdded} <i class="fa-solid fa-star"></i></div><div class="min-w-0 flex-1"><p class="text-sm font-bold">${escapeHtml(tx.purpose)}</p><p class="text-[11px] text-slate-400 mt-1"><i class="fa-regular fa-clock"></i> ${formatDate(tx.timestamp)}</p></div></div>`).join("") : `<div class="text-center py-8 text-sm text-slate-500">No star records for ${escapeHtml(s.name)} yet.</div>`;
+        this.openModal("modal-profile");
       },
 
       renderLeaderboard
     };
 
-    // Start app
-    initAuth();
+    onAuthStateChanged(auth, user => {
+      stopListeners();
+      state.user = user;
+      state.access = user ? "checking" : "signedOut";
+      updateAuthUI();
+      if (user) {
+        showGate("Checking your account…", "Please wait while we verify your Google account.", false);
+        startFirestoreListeners();
+      } else {
+        showGate("Sign in to Star Tracker", "Use your registered Google account to access the leaderboard.", true);
+      }
+    });
   </script>
 </body>
 </html>
